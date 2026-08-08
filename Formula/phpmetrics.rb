@@ -11,10 +11,14 @@
 # The url and sha256 lines below are rewritten by that same workflow.
 # Do not bump them by hand; everything else can be edited freely.
 #
-# The formula ships the phar rather than the standalone macOS binaries: those are
-# built by phpacker and are not code-signed, and macOS refuses to run an unsigned
-# arm64 binary. The phar also gives a single formula for every architecture, and
-# matches what phpstan, php-cs-fixer and psalm do in homebrew-core.
+# The formula ships the phar rather than the standalone binaries attached to each
+# release. Those are ad-hoc signed (CodeDirectory identifier "micro.sfx", no
+# Developer ID and no notarization), so macOS does run them once Homebrew has
+# downloaded them, but shipping them would mean four url/sha256 pairs to keep in
+# sync and a formula homebrew-core would not accept. The phar gives one formula
+# for every architecture and matches what phpstan, php-cs-fixer and psalm do in
+# homebrew-core. The cost is `depends_on "php"`, which pulls Homebrew's own PHP
+# even for a user who already has one.
 class Phpmetrics < Formula
   desc "Static analyzer for PHP: coupling, cyclomatic complexity, maintainability index"
   homepage "https://www.phpmetrics.org"
