@@ -5,8 +5,13 @@ analyzer for PHP.
 
 ```bash
 brew tap phpmetrics/phpmetrics
+brew trust --tap phpmetrics/phpmetrics
 brew install phpmetrics
 ```
+
+Recent versions of Homebrew refuse to load formulae from a tap they don't know,
+hence the `brew trust` line. On older versions that command does not exist, and
+`brew install` works straight after `brew tap`.
 
 Then:
 
